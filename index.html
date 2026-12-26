@@ -145,7 +145,7 @@ header .wrap>*{position:relative;z-index:1}
 <header><div class="wrap"><div class="s">जिला शिक्षा एवं प्रशिक्षण संस्थान डाइट</div><div class="ses">राज्य स्तरीय शोध सेशन 2026-27</div><h1 id="hp"></h1></div></header>
 <nav><div class="wrap" id="nav"></div></nav>
 <main class="wrap" id="main"><div class="card">ऐप जुड़ रहा है…</div></main>
-<footer class="built"><div class="wrap">Built by: अशोक कुमार शर्मा · वरिष्ठ अध्यापक · SVGMS चौहटन · मो. 9828084060</div></footer>
+<footer class="built"><div class="mi" lang="en"><b class="n">Mamatva Infotech</b>Founder &amp; Proprietor: <strong>Piyush Sharma</strong><br><a href="tel:+919256523311">📞 9256523311</a> · <a href="mailto:mamatavinfotech@gmail.com">✉ mamatavinfotech@gmail.com</a><div class="cp">© 2026 Mamatva Infotech · All rights reserved</div></div></footer>
 <div class="toast" id="toast" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
@@ -506,7 +506,7 @@ function viewHome(){
  let h=`<div class="hstrip">${pill('proj',1,'शोध')}${pill('tools',2,'टूल्स')}${pill('sv',3,'सर्वेक्षक')}</div>${UI.msg?`<div class="note" role="status">${xe(UI.msg)}</div>`:''}`;
  if(UI.home==='proj'){
   const f=UI.pf||(UI.pf=clone(S.project));
-  h+=fileCard('projfile','शोध का विकल्प अपलोड करें','शोध प्रस्ताव, सार, कार्यालय आदेश या कोई भी PDF / Word / फ़ोटो चुनें। शीर्षक, उद्देश्य, समूह और सर्वेक्षक के नाम अपने आप भर जाएँगे।','application/pdf,.pdf,.docx,.txt,image/*',true,ai)+
+  h+=fileCard('projfile','शोध आकल्प अपलोड करें','शोध प्रस्ताव, सार, कार्यालय आदेश या टाइप की हुई PDF / Word चुनें। शीर्षक, उद्देश्य और न्यादर्श पढ़ने की कोशिश होगी; पढ़ने के बाद जाँच लें।','application/pdf,.pdf,.docx,.txt,image/*',true,ai)+
   `<div class="card"><h3>शोध की जानकारी</h3>
   <label class="f" for="pt">शोध का शीर्षक / विषय</label><textarea id="pt" rows="3">${xe(f.title||'')}</textarea>
   <label class="f" for="po">शोध के उद्देश्य (हर पंक्ति में एक)</label><textarea id="po" rows="5">${xe((f.objectives||[]).join('\n'))}</textarea>
@@ -517,12 +517,12 @@ function viewHome(){
   ${UI.pfSv.length?`<div class="note" style="margin-top:8px"><b>प्रस्ताव में मिले सर्वेक्षक:</b> ${UI.pfSv.map(s=>xe(s.name)).join(', ')}<br>"सहेजें" दबाने पर ये सर्वेक्षक की सूची में जुड़ जाएँगे।</div>`:''}
   <div class="row" style="margin-top:10px"><button class="p" data-a="saveproj">सहेजें</button></div></div>`;
  }else if(UI.home==='tools'){
-  h+=fileCard('toolfiles','टूल्स अपलोड करें','प्रश्नावली, अवलोकन प्रपत्र या परीक्षण-पत्र की PDF / Word चुनें। हर फ़ाइल एक टूल बनेगी। फ़ोटो चुनें तो सारी फ़ोटो मिलकर एक टूल बनेंगी। एक साथ कई फ़ाइलें चुन सकते हैं, या बार-बार जोड़ सकते हैं।','application/pdf,.pdf,.docx,.txt,image/*',true,ai)+
+  h+=fileCard('toolfiles','टूल्स अपलोड करें','प्रश्नावली, अवलोकन प्रपत्र या परीक्षण-पत्र की PDF / Word चुनें। हर फ़ाइल एक टूल बनेगी। एक साथ कई फ़ाइलें चुन सकते हैं, या बार-बार जोड़ सकते हैं।','application/pdf,.pdf,.docx,.txt,image/*',true,ai)+
   (UI.jobs.length?`<div class="card">${UI.jobs.map(j=>`<div class="job ${j.st}"><b>${xe(j.name)}</b><div class="mut">${j.st==='ok'?'✓ ':j.st==='err'?'✗ ':''}${xe(j.msg||'')}</div></div>`).join('')}<div class="row"><button data-a="clearjobs" ${UI.busy?'disabled':''}>सूची साफ़ करें</button></div></div>`:'')+
   manualTool()+
   `<h2>जुड़े हुए टूल्स (${toolList().length})</h2>`+(toolList().map(toolCard).join('')||'<div class="card mut">अभी कोई टूल नहीं है। ऊपर से फ़ाइल चुनें।</div>');
  }else{
-  h+=`<div class="card"><h3>सर्वेक्षक का नाम जोड़ें</h3><label class="f" for="svn">नाम</label><input type="text" id="svn" placeholder="जैसे श्री अशोक कुमार शर्मा"><label class="f" for="svr">पद / स्थान (वैकल्पिक)</label><input type="text" id="svr"><div class="row" style="margin-top:8px"><button class="p" data-a="addsv">जोड़ें</button></div></div>`+
+  h+=`<div class="card"><h3>सर्वेक्षक का नाम जोड़ें</h3><label class="f" for="svn">नाम</label><input type="text" id="svn" placeholder="जैसे श्री रमेश कुमार"><label class="f" for="svr">पद / स्थान (वैकल्पिक)</label><input type="text" id="svr"><div class="row" style="margin-top:8px"><button class="p" data-a="addsv">जोड़ें</button></div></div>`+
   fileCard('svfile','नामों की सूची अपलोड करें','आदेश या सूची की PDF / फ़ोटो / Word, या हर पंक्ति में एक नाम वाली text या CSV फ़ाइल।','application/pdf,.pdf,.docx,.txt,.csv,image/*',true,true)+
   `<h2>सर्वेक्षक (${surveyorList().length})</h2>`+(surveyorList().map(s=>{const n=Object.values(S.schools).filter(x=>x.surveyor===s.id).length;
  if(UI.editSv===s.id)return `<div class="card"><label class="f" for="esn">नाम</label><input type="text" id="esn" value="${xe(s.name)}"><label class="f" for="esr">पद</label><input type="text" id="esr" value="${xe(s.role||'')}"><label class="f" for="esp">विद्यालय / स्थान</label><input type="text" id="esp" value="${xe(s.place||'')}"><div class="row" style="margin-top:8px"><button class="p" data-a="svsave" data-id="${s.id}">सहेजें</button><button data-a="svedit" data-id="">रहने दें</button></div></div>`;
@@ -798,7 +798,7 @@ async function exportReport(k,fmt){
  }catch(e){if(!e||e.code!=='declined')toast('फ़ाइल नहीं बन पाई। फिर से दबाएँ।')}
  UI.busy=false;
 }
-const expBtns=k=>(h=>/^(blank|sheet|key):|^pick$/.test(k)?h:h.replace(/<\/div>$/,'<button class="mini" data-tab="pick">☑️ चुनकर प्रिंट</button></div>'))(`<div class="row noprint"><button class="mini" data-a="pr" data-r="${k}">🖨️ प्रिंट / PDF सेव</button><button class="mini" data-a="exp" data-r="${k}" data-f="docx">📝 Word</button></div>`);
+const expBtns=k=>(h=>true?h:h.replace(/<\/div>$/,'<button class="mini" data-tab="pick">☑️ चुनकर प्रिंट</button></div>'))(`<div class="row noprint"><button class="mini" data-a="pr" data-r="${k}">🖨️ प्रिंट / PDF सेव</button><button class="mini" data-a="exp" data-r="${k}" data-f="docx">📝 Word</button></div>`);
 /* ===== प्री-रिपोर्ट, रिपोर्ट, प्रिंट ===== */
 function viewPre(){return expBtns('pre')+preBlocks().map(blockHtml).join('')}
 function viewRep(){
@@ -1034,7 +1034,7 @@ document.addEventListener('click',async ev=>{
  else if(a==='gohome'){UI.tab='plan';UI.home=d.k;top=true}
  else if(a==='pick'){$('#'+d.t).click();return}
  else if(a==='noconf')UI.confirm='';
- else if(a==='saveproj'){const p=projFromForm();if(!p.title){toast('शोध का शीर्षक लिखें।');return}b.disabled=true;if(!await save(async()=>{await put('meta','project',{...p,...(S.project.objMap?{objMap:S.project.objMap}:{}),...(S.project.gsId?{gsId:S.project.gsId}:{}),...(S.project.gsX?{gsX:S.project.gsX}:{})});const n=await addSurveyors(UI.pfSv);UI.msg='शोध की जानकारी सहेज ली गई।'+(n?' '+n+' सर्वेक्षक जुड़े।':'')}))return b.disabled=false;UI.pfSv=[];UI.pfDirty=false;UI.pf=null}
+ else if(a==='saveproj'){const p=projFromForm();if(!p.title){toast('शोध का शीर्षक लिखें।');return}b.disabled=true;if(!await save(async()=>{await put('meta','project',{...S.project,...p,...(S.project.objMap?{objMap:S.project.objMap}:{}),...(S.project.gsId?{gsId:S.project.gsId}:{}),...(S.project.gsX?{gsX:S.project.gsX}:{})});const n=await addSurveyors(UI.pfSv);UI.msg='शोध की जानकारी सहेज ली गई।'+(n?' '+n+' सर्वेक्षक जुड़े।':'')}))return b.disabled=false;UI.pfSv=[];UI.pfDirty=false;UI.pf=null}
  else if(a==='clearjobs')UI.jobs=UI.jobs.filter(j=>j.st==='wait'||j.st==='run');
  else if(a==='mktool'){const name=val('mtn').trim(),lines=val('mtq').split('\n').map(x=>x.trim()).filter(Boolean),pr=PRESET[val('mtk')]||PRESET.yn;if(!name||!lines.some(l=>l[0]!=='#')){toast('टूल का नाम और कम से कम एक प्रश्न लिखें।');return}
   const T={id:uid('t'),name,kind:val('mtk')==='yn'?'checklist':'questionnaire',respondent:'',sections:[],items:[],info:[],repeat:+val('mtr')||1,checked:false,order:Date.now()};let cur=-1;
@@ -1330,7 +1330,7 @@ function svCandCard(){
  return `<div class="card" style="border:2px solid var(--o3)"><h3>${C.length?'फ़ाइल में दिखे नाम — जिन्हें लेना है टिक करें':'नाम हाथ से भरें'}</h3>${UI.svNote?`<div class="note">${xe(UI.svNote)}</div>`:''}`+
  C.map((s,i)=>`<label class="row" style="gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center"><input type="checkbox" data-sc="${i}" ${s.on||have(s.name)?'checked':''} ${have(s.name)?'disabled':''} style="width:26px;height:26px;flex:none"><span>${xe(s.name)}${have(s.name)?' <small class="mut">(पहले से जुड़ा)</small>':''}${s.role||s.place?'<div class="mut">'+xe([s.role,s.place].filter(Boolean).join(' · '))+'</div>':''}</span></label>`).join('')+
  (C.length?`<div class="row" style="margin-top:10px"><button class="p" data-scact="add">✓ चुने हुए जोड़ें</button><button data-scact="all">सभी चुनें</button><button data-scact="clear">सूची हटाएँ</button></div>`:'')+
- `<label class="f" for="scm" style="margin-top:12px">${C.length?'कोई नाम नहीं दिखा? हाथ से भरें':'नाम'}</label><input type="text" id="scm" placeholder="जैसे श्री अशोक कुमार शर्मा"><label class="f" for="scr">पद (वैकल्पिक)</label><input type="text" id="scr" placeholder="जैसे वरिष्ठ अध्यापक"><label class="f" for="scp">पदस्थापन / विद्यालय (वैकल्पिक)</label><input type="text" id="scp" placeholder="जैसे राउमावि जसाई"><div class="row" style="margin-top:8px"><button data-scact="man">+ नाम जोड़ें</button>${!C.length?'<button data-scact="clear">बंद करें</button>':''}</div></div>`}
+ `<label class="f" for="scm" style="margin-top:12px">${C.length?'कोई नाम नहीं दिखा? हाथ से भरें':'नाम'}</label><input type="text" id="scm" placeholder="जैसे श्री रमेश कुमार"><label class="f" for="scr">पद (वैकल्पिक)</label><input type="text" id="scr" placeholder="जैसे वरिष्ठ अध्यापक"><label class="f" for="scp">पदस्थापन / विद्यालय (वैकल्पिक)</label><input type="text" id="scp" placeholder="जैसे राउमावि जसाई"><div class="row" style="margin-top:8px"><button data-scact="man">+ नाम जोड़ें</button>${!C.length?'<button data-scact="clear">बंद करें</button>':''}</div></div>`}
 const _vp=TABS.plan;TABS.plan=()=>{let h=_vp();if(!(UI.svCand||[]).length&&!(UI.svShow&&UI.home==='sv'))return h;if(UI.home==='sv'&&h.includes('<h2>सर्वेक्षक ('))return h.replace('<h2>सर्वेक्षक (',svCandCard()+'<h2>सर्वेक्षक (');if(UI.home==='proj')return h+svCandCard();return h};
 document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.sc;if(i===undefined)return;const c=UI.svCand[+i];if(c){c.on=e.target.checked;render()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-scact]');if(!b)return;const a=b.dataset.scact,C=UI.svCand;
@@ -2344,7 +2344,7 @@ async function skGive(k,v,y){const s=S.schools[k];if(!s||!S.surveyors[v])return;
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-skas]');if(b){b.disabled=true;skGive(b.dataset.skas,b.dataset.v,scrollY)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.skse&&t.value){const y=scrollY;t.blur();skGive(t.dataset.skse,t.value,y)}});
 const skSum=(A,i)=>({n:smSum(A,a=>a.C[i].sc.length),q:smSum(A,a=>a.C[i].q),lo:smSum(A,a=>a.C[i].lo),hi:smSum(A,a=>a.C[i].hi)});
-TABS.svk=safeTab(()=>{const U=xe(unitName());if(!surveyorList().length)return `<div class="card"><h3>👤 सर्वेक्षक</h3><div class="mut">अभी कोई सर्वेक्षक नहीं है। Google Sheet डालते ही सबके नाम और ${U} यहाँ आ जाएँगे।</div><div class="row" style="margin-top:10px"><button class="p" data-tab="smp">📥 Google Sheet डालें</button></div></div>`;
+TABS.svk=safeTab(()=>{const U=xe(unitName());if(!surveyorList().length)return `<div class="card"><h3>👤 सर्वेक्षक</h3><div class="mut">अभी कोई सर्वेक्षक नहीं है। Google Sheet डालते ही सबके नाम और ${U} यहाँ आ जाएँगे।</div><div class="row" style="margin-top:10px"><button class="p" data-tab="gs">📥 Google Sheet डालें</button></div></div>`;
  const D=skData(),{L,Z}=D;if(UI.skD&&!Z.some(o=>o.z===UI.skD))UI.skD='';const{T,ti,t:tl}=skTool(D),TM=ti>=0,tn=TM?xe(smName(tl)):'',ZZ=Z.filter(o=>!UI.skD||o.z===UI.skD),zn=z=>z==='?'?'नाम अज्ञात':z;
  const ce=c=>c.q?`<b style="color:${c.lo?'#b3261e':c.hi?'#1a56b0':'#1d7a46'}">${c.n}/${c.q}${c.lo||c.hi?'<span class="skm"> '+[c.lo?'▼'+c.lo:'',c.hi?'▲'+c.hi:''].filter(Boolean).join(' ')+'</span>':' ✓'}</b>`:c.n?`<b>${c.n}</b>`:'—',cc=c=>ce({n:c.sc.length,q:c.q,lo:c.lo,hi:c.hi});
  const all=A=>{if(TM)return skAdd(A.map(a=>a.Ft));const q=L.map((g,i)=>skSum(A,i));return{n:smSum(A,a=>a.n),q:smSum(A,a=>a.per),lo:smSum(q,x=>x.lo),hi:smSum(q,x=>x.hi)}};
@@ -2383,7 +2383,7 @@ TABS.clr=safeTab(()=>{const n=c=>Object.keys(S[c]).length,E=!n('sheets')&&!n('sc
  return `<div class="card" style="border:2px solid #b3261e"><h3>🗑️ डाटा हटाएँ</h3>${UI.clrMsg?`<div class="note" role="status">${xe(UI.clrMsg)}</div>`:''}
  ${E&&!ai?'<p><b>✓ ऐप खाली है।</b> कोई सर्वे डाटा या सर्वेक्षक का नाम दर्ज नहीं है।</p>':`<p><b>यह सब हट जाएगा:</b></p><div>✗ ${n('sheets')} भरे हुए प्रपत्र<br>✗ ${n('schools')} ${U}<br>✗ ${n('surveyors')} सर्वेक्षक${ai?'<br>✗ सहेजे हुए सुझाव':''}</div>`}
  <p style="margin-top:10px"><b>यह बना रहेगा:</b></p><div>✓ शोध आकल्प (शीर्षक, उद्देश्य, लक्ष्य)<br>✓ ${n('tools')} टूल, प्रश्न और उत्तर कुंजी<br>✓ खाली प्रपत्र</div>
- ${E&&!ai?`<div class="row" style="margin-top:12px"><button class="p" data-tab="smp">📥 Google Sheet डालें</button></div>`:UI.clrAsk?`<div class="note" style="margin-top:12px"><b>पक्का हटाना है?</b> हटाया हुआ डाटा केवल बैकअप फ़ाइल से ही लौटेगा।</div><div class="row" style="margin-top:8px"><button data-clr="yes" style="background:#b3261e;color:#fff">हाँ, सारा डाटा हटाएँ</button><button data-clr="no">रहने दें</button></div>`:`<div class="row" style="margin-top:12px"><button data-a="bk">💾 पहले बैकअप लें</button><button data-clr="ask" style="background:#b3261e;color:#fff">🗑️ डाटा हटाएँ</button></div>`}</div>`});
+ ${E&&!ai?`<div class="row" style="margin-top:12px"><button class="p" data-tab="gs">📥 Google Sheet डालें</button></div>`:UI.clrAsk?`<div class="note" style="margin-top:12px"><b>पक्का हटाना है?</b> हटाया हुआ डाटा केवल बैकअप फ़ाइल से ही लौटेगा।</div><div class="row" style="margin-top:8px"><button data-clr="yes" style="background:#b3261e;color:#fff">हाँ, सारा डाटा हटाएँ</button><button data-clr="no">रहने दें</button></div>`:`<div class="row" style="margin-top:12px"><button data-a="bk">💾 पहले बैकअप लें</button><button data-clr="ask" style="background:#b3261e;color:#fff">🗑️ डाटा हटाएँ</button></div>`}</div>`});
 document.addEventListener('click',async e=>{if(e.target.closest('[data-tab]')){UI.clrAsk=false;UI.clrMsg='';return}const b=e.target.closest('button[data-clr]');if(!b)return;const a=b.dataset.clr;
  if(a==='ask'){UI.clrAsk=true;UI.clrMsg=''}else if(a==='no')UI.clrAsk=false;
  else{b.disabled=true;UI.clrAsk=false;try{await clrAll();UI.clrMsg='सारा सर्वे डाटा और सर्वेक्षकों के नाम हट गए।'}catch(x){UI.clrMsg='पूरा डाटा नहीं हट पाया। दोबारा कोशिश करें।'}}
@@ -2972,5 +2972,146 @@ render();
 <script>
 (function(){for(const [a] of [['bmr']]){const i=HT.findIndex(t=>t[0]===a);if(i>=0){HT.splice(i,1);HC.splice(i,1)}}
 const j=PK.findIndex(x=>x[0]==='bmr');if(j>=0)PK.splice(j,1);render()})();
+</script>
+<style>
+footer.built{font-size:.82rem;padding:14px 12px 30px}
+.mi{max-width:560px;margin:0 auto;background:linear-gradient(#fff,#f6f2ff);border:1px solid #e9e3f7;border-radius:18px;padding:16px 10px;color:#4b5568}
+.mi b.n{display:block;font-size:1.45rem;background:linear-gradient(90deg,#8b2fc4,#b4247a);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}
+.mi strong{color:#111827}.mi a{color:#4338ca;text-decoration:none;white-space:nowrap}.mi .cp{color:#8b93a7;margin-top:10px;font-size:.76rem}
+nav .wrap{display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px 6px!important;overflow:visible!important}
+nav .wrap:empty{display:none!important}
+nav button{white-space:normal!important;font-size:.7rem!important;line-height:1.15;padding:4px 1px!important;min-height:44px;border:1px solid #f1d29a!important;border-radius:9px!important;background:#fff!important;color:#4a3b52!important}
+nav button i{display:block;font-style:normal;font-size:1rem;line-height:1.1}
+nav button[aria-selected=true]{background:#7a1f4d!important;border-color:#7a1f4d!important;color:#fff!important}
+.sub{display:flex;flex-wrap:wrap;gap:5px}
+.sub button{flex:1 1 auto;font-size:.78rem;font-weight:700;padding:6px 8px;min-height:36px;border-radius:99px;border:1.5px solid #7a1f4d;background:var(--card);color:#7a1f4d}
+.sub button[aria-selected=true]{background:#7a1f4d;color:#fff}
+.hm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hm button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:84px;padding:6px;border-radius:14px;border:2px solid var(--c);background:var(--l);color:#1b2440;font:700 .92rem/1.25 var(--disp);text-align:center}
+.hm button span{font-size:1.5rem;line-height:1.1}.hm button small{font:400 .7rem/1.25 var(--body);color:#4b5568}
+.hm button.w{grid-column:1/-1;min-height:64px}
+.more{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.more button{font-size:.78rem;padding:6px 10px}
+.insur .hstrip{display:none}.inplan .hstrip [data-k=sv]{display:none}
+.inplan .hstrip{grid-template-columns:1fr 1fr!important}
+button[data-tab=pick]{display:none!important}
+.ck{display:flex;gap:10px;align-items:center;min-height:40px}.ck input{width:20px;height:20px;flex:none}
+.tw{overflow-x:auto}
+</style>
+<script>
+(function(){
+const MAIN=[
+ ['aak','📘','आकल्प व टूल्स','शोध आकल्प और टूल्स ब्राउज़ करें',[['plan','आकल्प व टूल्स']],'#4f6df5','#e8edff'],
+ ['srv','👤','सर्वेक्षक','कौन-कौन सर्वेक्षक हैं',[['sur','नाम जोड़ें'],['svk','किसे कौन-सा विद्यालय']],'#5b3a9a','#ece5f8'],
+ ['dat','📝','डाटा','टूल भरें, पढ़ें, शीट से लाएँ',[['entry','डाटा भरें'],['sv','भरा डाटा देखें'],['gs','Google Sheet']],'#d9601f','#ffe9dc'],
+ ['prr','📋','प्री-रिपोर्ट','न्यादर्श के अनुसार कितना भरा, कितना बाकी',[['pre','प्री-रिपोर्ट']],'#1d7a46','#dff5e8'],
+ ['ana','🔎','विश्लेषण','उद्देश्यवार, हितधारकवार, निष्कर्ष',[['uv','उद्देश्यवार'],['hold','हितधारकवार'],['ovr','व्याख्या, निष्कर्ष, सारांश'],['hyp','परिकल्पना'],['test','सांख्यिकी परीक्षण'],['ow','अनुभाग–उद्देश्य']],'#0f766e','#d5f3ee'],
+ ['rpt','📊','रिपोर्ट','तालिकाएँ और चार्ट',[['rep','तालिकाएँ व रिपोर्ट'],['charts','चार्ट']],'#b98200','#fff3cc'],
+ ['prt','📕','प्रतिवेदन','भाग चुनें, प्रिंट / Word',[['final','प्रतिवेदन']],'#8b2fc4','#f3e8ff']];
+const MORE=[['bk','💾 बैकअप'],['clr','🗑️ डाटा हटाएँ'],['help','❓ मदद']];
+const OLD={smp:'pre',prog:'pre',cust:'final',pick:'final',bmr:'uv'};
+const group=t=>MAIN.find(m=>m[4].some(s=>s[0]===t));
+
+/* होम */
+TABS.home=()=>`<div class="hm">${MAIN.map(m=>`<button data-tab="${m[4][0][0]}" class="${m[0]==='prt'?'w':''}" style="--c:${m[5]};--l:${m[6]}"><span>${m[1]}</span>${m[2]}<small>${m[3]}</small></button>`).join('')}</div><div class="more">${MORE.map(([k,l])=>`<button data-tab="${k}">${l}</button>`).join('')}</div>`;
+
+TABS.sur=()=>{UI.home='sv';return TABS.plan()};
+gsView=()=>''; /* Google Sheet अब अपने अलग हिस्से में है */
+uvMatch=()=>''; /* संख्या का मिलान अब प्री-रिपोर्ट में है */
+
+/* ---------- प्री-रिपोर्ट ---------- */
+function preData(){
+ const D=smData(),T=D.T,U=unitName(),V=D.V;
+ const plan=+((S.project.sampleT||{}).all)||(D.per?D.per*V.length:0);
+ const per=D.per||(plan&&V.length?Math.ceil(plan/V.length):0);
+ const tools=T.map(t=>{const want=D.need(t,plan),got=D.cnt(D.rows,t),each=D.need(t,per);
+  const by=V.map(v=>({v,got:D.cnt(D.rows.filter(r=>r.school.surveyor===v.id),t),want:each}));
+  return{t,want,got,left:Math.max(0,want-got),by,none:by.filter(x=>x.want&&!x.got).length,part:by.filter(x=>x.got&&x.got<x.want).length}});
+ return{D,T,U,V,plan,per,tools,done:D.sc(D.rows)}}
+function preB(){
+ const P=preData(),{D,T,U,V,plan,tools,done}=P,b=head('प्री-रिपोर्ट: न्यादर्श के अनुसार प्राप्त और शेष डाटा'),p=t=>b.push({k:'p',t}),sub=t=>b.push({k:'sub',t}),tb=(head,rows)=>b.push({k:'table',head,rows});
+ if(!T.length||!V.length){p('प्री-रिपोर्ट के लिए पहले '+[!T.length&&'टूल',!V.length&&'सर्वेक्षक'].filter(Boolean).join(' और ')+' जोड़ें।');return b}
+ if(!plan){p('न्यादर्श का लक्ष्य दर्ज नहीं है। ऊपर आकल्प में लिखी कुल '+U+' संख्या भरें।');return b}
+ const want=tools.reduce((a,x)=>a+x.want,0),got=D.rows.length,left=tools.reduce((a,x)=>a+x.left,0);
+ p('न्यादर्श: कुल '+plan+' '+U+'। अब तक '+done+' '+U+' का डाटा दर्ज है, '+Math.max(0,plan-done)+' बाकी हैं। कुल '+want+' प्रपत्र भरे जाने थे, '+got+' भरे गए और '+left+' शेष हैं।');
+ sub('टूलवार स्थिति');
+ tb(['टूल','भरने थे','भरे','बाकी','सर्वेक्षक जिन्होंने बिल्कुल नहीं भरा','सर्वेक्षक जिनका अधूरा है'],tools.map(x=>[x.t.name,x.want,x.got,x.left,x.none+' / '+V.length,x.part]));
+ sub('सर्वेक्षकवार स्थिति (भरे / भरने थे)');
+ tb(['सर्वेक्षक',...tools.map(x=>smName(x.t)),'बाकी'],V.map((v,i)=>[v.name,...tools.map(x=>x.by[i].got+' / '+x.by[i].want),tools.reduce((a,x)=>a+Math.max(0,x.by[i].want-x.by[i].got),0)]));
+ const idle=V.filter((v,i)=>tools.every(x=>!x.by[i].got));
+ if(idle.length){sub('जिन सर्वेक्षकों का अभी कोई डाटा दर्ज नहीं');p(idle.map(v=>v.name).join(', '))}
+ if(D.unk.length)p(D.unk.length+' प्रपत्रों में सर्वेक्षक का नाम नहीं है; वे कुल जोड़ में शामिल हैं।');
+ return b}
+TABS.pre=()=>{const U=xe(unitName()),a=+((S.project.sampleT||{}).all)||'';
+ return `<div class="card noprint"><h3>🎯 न्यादर्श (शोध आकल्प के अनुसार)</h3><label class="f" for="nyt">कुल ${U}</label><input type="text" inputmode="numeric" id="nyt" value="${a}" placeholder="आकल्प में लिखी संख्या"><label class="f" for="nyp">हर सर्वेक्षक के ${U} (खाली छोड़ें तो बराबर बँटेंगे)</label><input type="text" inputmode="numeric" id="nyp" value="${S.project.perSurveyor||''}"><div class="row" style="margin-top:8px"><button class="p" data-ny="1">सहेजें</button></div></div><div class="card noprint">${expBtns('pre')}</div>`+preB().map(blockHtml).join('')};
+const num=v=>parseInt(String(v).replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)),10);
+async function setSample(t,p){const x={...S.project,sampleT:{...(S.project.sampleT||{})}};if(t>0)x.sampleT.all=t;else delete x.sampleT.all;if(p!==undefined)x.perSurveyor=p>0?Math.min(99,p):null;await put('meta','project',x);UI.pf=null}
+document.addEventListener('click',async e=>{if(!e.target.closest('[data-ny]'))return;await setSample(num(val('nyt')),num(val('nyp')));toast('न्यादर्श सहेजा गया।');render()});
+
+/* आकल्प की फ़ाइल से न्यादर्श की संख्या पढ़ने की कोशिश */
+const _br=browse;browse=async function(kind,f){
+ await _br(kind,f);
+ if(kind!=='proj'||(S.project.sampleT||{}).all)return;
+ try{const s=(await fileText(f)).replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).replace(/\s+/g,' ');let n=0;
+  for(let i=s.indexOf('न्यादर्श');i>=0&&!n;i=s.indexOf('न्यादर्श',i+8)){const w=s.slice(i,i+220),m=w.match(/(\d{1,4}) ?(?:राजकीय |निजी )?विद्यालय/);if(m&&+m[1]>1)n=+m[1]}
+  if(n){await setSample(n);UI.bmsg+=' न्यादर्श '+n+' विद्यालय पढ़ा गया; प्री-रिपोर्ट में जाँच लें।';toast(UI.bmsg);render()}}catch(e){console.error(e)}};
+
+/* ---------- हितधारकवार विश्लेषण ---------- */
+function holdB(){
+ const T=toolList(),O=uvO();if(!T.length||!O.length)return[{k:'p',t:'हितधारकवार विश्लेषण के लिए पहले शोध के उद्देश्य और टूल्स जोड़ें।'}];
+ const t=T.find(x=>x.id===UI.hold)||T[0],k=[UI.uvSel,UI.uvX,UI.uvScope];
+ UI.uvSel=O.map((_,i)=>i);UI.uvX=T.filter(x=>x.id!==t.id).map(x=>x.id);UI.uvScope='all';
+ try{return [{k:'h',t:'हितधारक: '+uvH(t)},...blocksFor('uv').filter(x=>x.k!=='title')]}finally{[UI.uvSel,UI.uvX,UI.uvScope]=k}}
+TABS.hold=()=>{const T=toolList(),cur=(T.find(x=>x.id===UI.hold)||T[0]||{}).id;
+ return `<div class="card noprint"><h3>👥 हितधारकवार विश्लेषण</h3><div class="mut">हितधारक चुनें। उसके टूल का हर उद्देश्य पर विश्लेषण दिखेगा।</div><div class="sub" style="margin-top:8px">${T.map(t=>`<button data-hold="${xe(t.id)}" aria-selected="${t.id===cur}">${xe(uvH(t))}</button>`).join('')}</div><div style="margin-top:8px">${expBtns('hold')}</div></div>`+holdB().map(blockHtml).join('')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hold]');if(b){UI.hold=b.dataset.hold;render()}});
+
+/* ---------- प्रतिवेदन: क्या-क्या लेना है ---------- */
+const EX=[['all','सभी तालिकाएँ (संयुक्त रिपोर्ट)'],['each','हर सर्वेक्षक की अलग रिपोर्ट'],['pre','प्री-रिपोर्ट'],['uv','उद्देश्यवार विश्लेषण (सभी उद्देश्य)'],['ovr','व्याख्या, निष्कर्ष व सारांश'],['hyp','परिकल्पना परीक्षण'],['test','सांख्यिकी परीक्षण']];
+UI.pk={};UI.chOff={};
+const trim=a=>{while(a.length&&a[a.length-1].k==='pb')a.pop();return a};
+const thesis=()=>{const f=()=>thesisBlocks().map(uvAcB);return typeof uvIn==='function'?uvIn(f)():f()};
+function chapters(){const all=thesis(),cover=[],ch=[];let c=null;
+ for(const x of all){if(x.k==='h'&&/^(अध्याय|[678]\. )/.test(x.t))ch.push(c={t:x.t,b:[x]});else(c?c.b:cover).push(x)}
+ return{cover:trim(cover),ch}}
+function extra(k){
+ if(k==='each')return surveyorList().filter(s=>rowsFor(s.id).length).flatMap((s,i)=>[...(i?[{k:'pb'}]:[]),...blocksFor(s.id)]);
+ if(k==='uv'){const s=UI.uvSel;UI.uvSel=uvO().map((_,i)=>i);try{return blocksFor('uv')}finally{UI.uvSel=s}}
+ return blocksFor(k)}
+function finalB(){const{cover,ch}=chapters(),parts=[];
+ const sel=ch.filter((c,i)=>!UI.chOff[i]);if(sel.length)parts.push(cover,...sel.map(c=>trim([...c.b])));
+ EX.forEach(([k])=>{if(UI.pk[k]){const a=extra(k);if(a.length)parts.push(trim([...a]))}});
+ const out=parts.flatMap((a,i)=>i?[{k:'pb'},...a]:a);
+ return out.length?out:[{k:'p',t:'कम से कम एक भाग पर टिक करें।'}]}
+{const _b=blocksFor;blocksFor=k=>k==='pick'?finalB():k==='pre'?preB():k==='hold'?holdB():_b(k)}
+const oldFinal=TABS.final;
+const ck=(a,v,l,on)=>`<label class="ck"><input type="checkbox" data-${a}="${v}" ${on?'checked':''}><span>${xe(l)}</span></label>`;
+TABS.final=()=>{const h=oldFinal(),d=document.createElement('div');d.innerHTML=h;
+ /* पुराने पेज से लिखित भाग (editor) और प्रिंट-सूची रख लें */
+ const cards=[...d.children].filter(x=>x.querySelector&&(x.querySelector('[data-ai]')||x.querySelector('[data-mp]'))).map(x=>x.outerHTML).join('');
+ const extraPrints=Object.keys(S.sheets).length?viewFinal():formPrints();
+ const{ch}=chapters();
+ return `<div class="card noprint"><h3>📕 प्रतिवेदन में क्या-क्या लें</h3><div class="mut">जो भाग चाहिए उन पर टिक रखें, फिर प्रिंट / PDF या Word दबाएँ।</div><h4>प्रारूप के अध्याय</h4>${ch.map((c,i)=>ck('ch',i,c.t,!UI.chOff[i])).join('')}<h4>साथ में जोड़ें</h4>${EX.map(([k,l])=>ck('ex',k,l,UI.pk[k])).join('')}${expBtns('pick')}</div>${cards}<details class="card noprint"><summary><b>खाली टूल, उत्तर कुंजी, भरे प्रपत्र प्रिंट</b></summary>${extraPrints}</details>`+finalB().map(blockHtml).join('')};
+document.addEventListener('change',e=>{const d=e.target.dataset||{};if(d.ch!==undefined)UI.chOff[d.ch]=!e.target.checked;else if(d.ex)UI.pk[d.ex]=e.target.checked;else return;render()});
+
+{const _f=fillPrint;fillPrint=k=>_f(k===undefined?(UI.tab==='final'?'pick':UI.tab==='hold'?'hold':k):k)}
+
+viewHelp=()=>0;
+TABS.help=()=>`<div class="card"><h3>काम का क्रम</h3><ol><li><b>आकल्प व टूल्स:</b> शोध आकल्प और टूल्स की PDF / Word ब्राउज़ करें, शीर्षक, उद्देश्य और प्रश्न जाँच लें।</li><li><b>सर्वेक्षक:</b> सभी सर्वेक्षकों के नाम जोड़ें।</li><li><b>डाटा:</b> भरे टूल दर्ज करें या Google Sheet से लाएँ।</li><li><b>प्री-रिपोर्ट:</b> न्यादर्श की संख्या जाँचें और देखें किसका कितना डाटा बाकी है।</li><li><b>विश्लेषण:</b> उद्देश्यवार और हितधारकवार विश्लेषण, व्याख्या, निष्कर्ष, सारांश।</li><li><b>रिपोर्ट:</b> तालिकाएँ और चार्ट।</li><li><b>प्रतिवेदन:</b> भाग चुनकर प्रिंट / PDF या Word।</li></ol></div><div class="card"><h3>⚠ डाटा कहाँ रहता है</h3><div class="mut">डाटा इसी फ़ोन के इसी ब्राउज़र में रहता है, GitHub पर या दूसरे फ़ोन पर अपने-आप नहीं जाता। रोज़ 💾 बैकअप लें। दूसरे सर्वेक्षक का डाटा उसकी बैकअप फ़ाइल से "मौजूदा डाटा में जोड़ें" करके मिलाएँ। फ़ोटो या स्कैन की हुई PDF पढ़ी नहीं जाती; टाइप की हुई PDF या Word दें।</div></div>`;
+
+/* ---------- नया नेविगेशन ---------- */
+UI.uvSel=[0];
+let last='home';
+const _r=render;render=function(){
+ if(OLD[UI.tab])UI.tab=OLD[UI.tab];
+ if(UI.tab==='plan'&&UI.home==='sv'){if(last==='entry')UI.tab='sur';else UI.home='proj'}
+ if(UI.tab==='sur')UI.home='sv';
+ _r();last=UI.tab;
+ const g=group(UI.tab),$n=$('#nav'),$m=$('#main'),b=(k,i,l,on)=>`<button data-tab="${k}" aria-selected="${!!on}"><i>${i}</i>${l}</button>`;
+ $m.classList.toggle('inplan',UI.tab==='plan');$m.classList.toggle('insur',UI.tab==='sur');
+ $n.innerHTML=UI.tab==='home'?'':b('home','🏠','होम')+MAIN.map(m=>b(m===g?UI.tab:m[4][0][0],m[1],m[2],m===g)).join('');
+ if(g&&g[4].length>1&&!(UI.tab==='entry'&&UI.draft))$m.insertAdjacentHTML('afterbegin',`<div class="sub noprint">${g[4].map(([k,l])=>`<button data-tab="${k}" aria-selected="${k===UI.tab}">${l}</button>`).join('')}</div>`);
+};
+render();
+})();
 </script>
 </body></html>
